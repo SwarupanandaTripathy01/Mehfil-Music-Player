@@ -1,0 +1,430 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #111;
+  color: #f5f0e6;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.music-scene {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      rgba(8, 20, 20, 0.38),
+      rgba(8, 20, 20, 0.38)
+    ),
+    url("/background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(5, 15, 15, 0.18);
+
+  pointer-events: none;
+}
+
+.scene-content {
+  position: relative;
+  z-index: 1;
+
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 0 24px 12vh;
+}
+
+/* ================================
+   PLAYER SHELL
+   ================================ */
+
+.music-player {
+  width: min(620px, 100%);
+  min-height: 96px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 16px;
+
+  background: rgba(7, 28, 29, 0.78);
+
+  border: 1px solid rgba(129, 209, 208, 0.22);
+  border-radius: 18px;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  animation: player-enter 0.6s ease-out both;
+}
+
+.album-art {
+  flex: 0 0 56px;
+
+  width: 56px;
+  height: 56px;
+
+  border-radius: 10px;
+
+  background: rgba(129, 209, 208, 0.08);
+  border: 1px solid rgba(129, 209, 208, 0.15);
+}
+
+.song-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.song-title {
+  color: #f5f0e6;
+  font-size: 15px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  margin-top: 4px;
+
+  color: rgba(245, 240, 230, 0.62);
+  font-size: 12px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-area {
+  .progress-slider {
+  flex: 1;
+
+  width: 100%;
+  height: 3px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: rgba(245, 240, 230, 0.16);
+
+  border-radius: 999px;
+
+  cursor: pointer;
+}
+
+/* Chrome / Edge / Safari */
+
+.progress-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.16);
+}
+
+.progress-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 9px;
+  height: 9px;
+
+  margin-top: -3px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #81d1d0;
+
+  cursor: pointer;
+}
+
+/* Firefox */
+
+.progress-slider::-moz-range-track {
+  height: 3px;
+
+  border-radius: 999px;
+
+  background: rgba(245, 240, 230, 0.16);
+}
+
+.progress-slider::-moz-range-progress {
+  height: 3px;
+
+  border-radius: 999px;
+
+  background: #81d1d0;
+}
+
+.progress-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #81d1d0;
+
+  cursor: pointer;
+}
+
+.progress-slider:focus-visible {
+  outline: 1px solid #81d1d0;
+  outline-offset: 4px;
+}
+}
+
+.time {
+  color: rgba(245, 240, 230, 0.55);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  position: relative;
+  flex: 1;
+
+  height: 3px;
+
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.16);
+}
+
+.progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  width: 35%;
+  height: 100%;
+
+  border-radius: inherit;
+  background: #81d1d0;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.player-button {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  color: #f5f0e6;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.player-button:hover {
+  color: #81d1d0;
+  background: rgba(129, 209, 208, 0.1);
+}
+
+.player-button:active {
+  transform: scale(0.94);
+}
+
+.play-button {
+  background: #81d1d0;
+  color: #102323;
+}
+
+.play-button:hover {
+  background: #81d1d0;
+  color: #102323;
+}
+
+.track-number {
+  min-width: 45px;
+
+  color: rgba(245, 240, 230, 0.48);
+  font-size: 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+
+@media (max-width: 640px) {
+  .scene-content {
+    padding: 0 12px 7vh;
+  }
+
+  .music-player {
+    width: 94vw;
+    min-height: 88px;
+
+    padding: 10px 12px;
+    gap: 10px;
+
+    border-radius: 16px;
+  }
+
+  
+
+  .album-art {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .song-title {
+    font-size: 13px;
+  }
+
+  .player-controls {
+    gap: 2px;
+  }
+
+  .player-button {
+    width: 31px;
+    height: 31px;
+  }
+
+  .track-number {
+    display: none;
+  }
+
+  .date-time {
+  top: 18px;
+  left: 18px;
+}
+
+.current-time {
+  font-size: 14px;
+}
+
+.current-date {
+  font-size: 8px;
+}
+}
+
+@keyframes player-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-title {
+  position: absolute;
+  top: 7vh;
+  left: 0;
+  right: 0;
+
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.site-title h1 {
+  color: #e8d8b8;
+
+  font-family: "Honduras", Georgia, serif;
+
+  font-size: clamp(42px, 7vw, 86px);
+  font-weight: 400;
+
+  letter-spacing: 0.08em;
+  line-height: 1;
+
+  text-align: center;
+
+  text-shadow:
+    0 3px 18px rgba(0, 0, 0, 0.45),
+    0 0 1px rgba(129, 209, 208, 0.2);
+}
+
+.date-time {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+
+  z-index: 3;
+
+  color: #e8d8b8;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.current-time {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.current-date {
+  margin-top: 4px;
+
+  color: rgba(232, 216, 184, 0.72);
+
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
